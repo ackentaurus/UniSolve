@@ -20,12 +20,40 @@ const filtroEstado = ref('');
 const filtroPrioridad = ref('');
 const filtroCategoria = ref('');
 
-const resumen = computed(() => {
-  const total = incidencias.value.length;
-  const pendientes = incidencias.value.filter((i) => i.estadoCodigo === 'PENDIENTE').length;
-  const enProceso = incidencias.value.filter((i) => i.estadoCodigo === 'EN_PROCESO').length;
-  const resueltas = incidencias.value.filter((i) => i.estadoCodigo === 'RESUELTA' || i.estadoCodigo === 'CERRADA').length;
-  return { total, pendientes, enProceso, resueltas };
+const tarjetasResumen = computed(() => {
+  const lista = incidencias.value;
+  return [
+    {
+      titulo: 'Total',
+      valor: lista.length,
+      clase: 'text-bg-primary',
+      icono: 'bi-collection',
+    },
+    {
+      titulo: 'Pendiente',
+      valor: lista.filter((i) => i.estadoCodigo === 'PENDIENTE').length,
+      clase: 'text-bg-warning',
+      icono: 'bi-hourglass-split',
+    },
+    {
+      titulo: 'En proceso',
+      valor: lista.filter((i) => i.estadoCodigo === 'EN_PROCESO').length,
+      clase: 'text-bg-info',
+      icono: 'bi-gear',
+    },
+    {
+      titulo: 'Resuelta',
+      valor: lista.filter((i) => i.estadoCodigo === 'RESUELTA').length,
+      clase: 'text-bg-success',
+      icono: 'bi-check-circle',
+    },
+    {
+      titulo: 'Cerrada',
+      valor: lista.filter((i) => i.estadoCodigo === 'CERRADA').length,
+      clase: 'text-bg-secondary',
+      icono: 'bi-lock',
+    },
+  ];
 });
 
 const subtitulo = computed(() => {
@@ -99,36 +127,15 @@ onMounted(async () => {
   </div>
 
   <div class="contenido">
-    <div class="row g-3 mb-3">
-      <div class="col-6 col-xl-3">
-        <div class="card mb-0">
-          <div class="card-body">
-            <div class="text-secondary small">Total visibles</div>
-            <div class="fs-4 fw-bold">{{ resumen.total }}</div>
-          </div>
-        </div>
-      </div>
-      <div class="col-6 col-xl-3">
-        <div class="card mb-0">
-          <div class="card-body">
-            <div class="text-secondary small">Pendientes</div>
-            <div class="fs-4 fw-bold text-warning">{{ resumen.pendientes }}</div>
-          </div>
-        </div>
-      </div>
-      <div class="col-6 col-xl-3">
-        <div class="card mb-0">
-          <div class="card-body">
-            <div class="text-secondary small">En proceso</div>
-            <div class="fs-4 fw-bold text-primary">{{ resumen.enProceso }}</div>
-          </div>
-        </div>
-      </div>
-      <div class="col-6 col-xl-3">
-        <div class="card mb-0">
-          <div class="card-body">
-            <div class="text-secondary small">Resueltas / Cerradas</div>
-            <div class="fs-4 fw-bold text-success">{{ resumen.resueltas }}</div>
+    <div class="row">
+      <div v-for="t in tarjetasResumen" :key="t.titulo" class="col-6 col-md-4 col-xl">
+        <div class="card card-stat resumen-card">
+          <span class="resumen-icono" :class="t.clase">
+            <i class="bi" :class="t.icono"></i>
+          </span>
+          <div>
+            <div class="stat-label mb-1">{{ t.titulo }}</div>
+            <div class="stat-value mb-0">{{ t.valor }}</div>
           </div>
         </div>
       </div>
