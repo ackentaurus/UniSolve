@@ -1,14 +1,52 @@
 /* Login y registro: la apariencia viene de Spark (login-wrapper / login-card) */
-.login-brand b { color: var(--brand-lime); background: var(--brand-forest-medium); padding: 0 .35rem; border-radius: 8px; margin-right: .1rem; }
-.ayuda { font-size: 13px; color: var(--text-muted-green); margin-top: .75rem; }
-.login-card .alert { margin-bottom: 1.25rem; }
-.btn-login { width: 100%; }
+.login-brand b { 
+    color: var(--brand-lime); 
+    background: var(--brand-forest-medium); 
+    padding: 0 .35rem; 
+    border-radius: 8px; 
+    margin-right: .1rem; 
+}
+
+.ayuda { 
+    font-size: 13px; 
+    color: var(--text-muted-green); 
+    margin-top: .75rem; 
+}
+
+.login-card .alert { 
+    margin-bottom: 1.25rem; 
+}
+
+.btn-login { 
+    width: 100%; 
+}
 
 /* Lista desplegable con la misma apariencia que los campos de Spark */
-select.login-input { appearance: none; cursor: pointer; background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23072F1F' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right 1.1rem center; background-size: 12px 10px; }
+select.login-input { 
+    appearance: none; 
+    cursor: pointer; 
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23072F1F' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e"); 
+    background-repeat: no-repeat; 
+    background-position: right 1.1rem center; 
+    background-size: 12px 10px; 
+}
 
 /* Validación de Bootstrap (was-validated) sobre los campos de Spark */
-.login-form-group .invalid-feedback { margin-top: .35rem; font-size: .8rem; font-weight: 600; }
-.was-validated .login-input:invalid { border-color: var(--sys-red); }
-.was-validated .login-form-group:has(.login-input:invalid) .invalid-feedback { display: block; }
-.login-footer-text { margin-top: 1.5rem; }
+.login-form-group .invalid-feedback { 
+    margin-top: .35rem; 
+    font-size: .8rem; 
+    font-weight: 600;
+ }
+
+.was-validated .login-input:invalid { 
+    border-color: var(--sys-red); 
+}
+
+
+.was-validated .login-form-group:has(.login-input:invalid) .invalid-feedback { 
+    display: block; 
+}
+
+.login-footer-text { 
+    margin-top: 1.5rem; 
+}

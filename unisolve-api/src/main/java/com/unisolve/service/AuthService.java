@@ -54,7 +54,7 @@ public class AuthService {
     }
 
     @Transactional
-    public LoginResponse registrar(RegistroRequest request) {
+    public UsuarioResponse registrar(RegistroRequest request) {
         String usuarioLimpio = request.usuario().trim();
         String rolCodigo = request.rolCodigo().trim().toUpperCase();
 
@@ -78,11 +78,10 @@ public class AuthService {
         nuevo.setClaveHash(passwordEncoder.encode(request.clave()));
         nuevo.setRol(rol);
         nuevo.setArea(null);
-        nuevo.setActivo(true);
+        nuevo.setActivo(false);
 
         Usuario guardado = usuarioRepository.save(nuevo);
-        String token = jwtService.generarToken(guardado);
-        return new LoginResponse(token, "Bearer", UsuarioResponse.fromEntity(guardado));
+        return UsuarioResponse.fromEntity(guardado);
     }
 
     @Transactional(readOnly = true)

@@ -33,11 +33,15 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<ApiResponse<LoginResponse>> register(@Valid @RequestBody RegistroRequest request) {
-        LoginResponse response = authService.registrar(request);
+    public ResponseEntity<ApiResponse<UsuarioResponse>> register(@Valid @RequestBody RegistroRequest request) {
+        UsuarioResponse response = authService.registrar(request);
         return ResponseEntity
                 .status(HttpStatus.CREATED)
-                .body(new ApiResponse<>(201, "Usuario registrado correctamente", response));
+                .body(new ApiResponse<>(
+                        201,
+                        "Cuenta registrada correctamente. Un administrador debe habilitarla para iniciar sesión",
+                        response
+                ));
     }
 
     @GetMapping("/me")

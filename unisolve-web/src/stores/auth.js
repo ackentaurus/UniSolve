@@ -37,9 +37,7 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   async function registrarse(payload) {
-    const res = await authService.register(payload);
-    guardarSesion(res);
-    return res;
+    return await authService.register(payload);
   }
 
   async function cargarPerfil() {

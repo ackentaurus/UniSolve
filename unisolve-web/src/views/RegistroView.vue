@@ -1,10 +1,8 @@
 <script setup>
 import { ref } from 'vue';
-import { useRouter } from 'vue-router';
 import { useAuthStore } from '../stores/auth';
 import '../assets/css/login.css';
 
-const router = useRouter();
 const auth = useAuthStore();
 
 const nombre = ref('');
@@ -17,10 +15,12 @@ const mostrarClave2 = ref(false);
 const validado = ref(false);
 const cargando = ref(false);
 const error = ref('');
+const exito = ref('');
 
 async function enviar() {
   validado.value = true;
   error.value = '';
+  exito.value = '';
 
   if (!nombre.value.trim() || !usuario.value.trim() || clave.value.length < 4) {
     error.value = 'Completa todos los campos (contraseña mínimo 4 caracteres).';
@@ -40,7 +40,14 @@ async function enviar() {
       rolCodigo: rolCodigo.value,
       clave: clave.value,
     });
-    router.push({ name: 'incidencias' });
+    exito.value =
+      'Cuenta creada correctamente. Un administrador debe habilitarla antes de que puedas iniciar sesión.';
+    nombre.value = '';
+    usuario.value = '';
+    rolCodigo.value = 'ESTUDIANTE';
+    clave.value = '';
+    clave2.value = '';
+    validado.value = false;
   } catch (err) {
     error.value = err.response?.data?.message || 'No se pudo completar el registro';
   } finally {
@@ -161,6 +168,7 @@ async function enviar() {
         </div>
 
         <div v-if="error" class="alert alert-danger">{{ error }}</div>
+        <div v-if="exito" class="alert alert-success">{{ exito }}</div>
 
         <button type="submit" class="btn-login" :disabled="cargando">
           <span>{{ cargando ? 'Creando cuenta...' : 'Crear cuenta' }}</span>
