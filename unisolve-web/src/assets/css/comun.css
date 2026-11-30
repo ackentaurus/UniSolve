@@ -1,0 +1,91 @@
+/* UniSolve sobre Spark Admin
+   Spark pone el layout y los colores (assets/css/main.css). Aquí solo se adaptan los
+   componentes estándar de Bootstrap (botones, formularios, tablas, tarjetas con
+   card-body) que genera el JS de UniSolve, para que se vean como Spark. */
+
+:root {
+    --bs-primary: #072F1F;
+    --bs-primary-rgb: 7, 47, 31;
+    --bs-link-color: #072F1F;
+    --bs-link-hover-color: #051C12;
+}
+
+/* ---------- Layout ---------- */
+main { flex: 1 0 auto; }
+.navbar-custom { grid-template-columns: 1fr auto !important; }
+.navbar-actions { justify-self: end; }
+.navbar-custom .dropdown-header small { display: block; }
+
+/* ---------- Tarjetas (Spark ya pone el padding en .card) ---------- */
+.card > .card-body { padding: 0; }
+.card > .card-body.border-top { padding-top: 1.25rem; margin-top: .5rem; }
+.card > .card-footer { background: transparent; border: 0; padding: 1.25rem 0 0; }
+.card > .list-group { margin: 0 -1.75rem; }
+.card > .list-group .list-group-item { padding: .9rem 1.75rem; border-color: var(--border-light); background: transparent; }
+.card-tools { display: flex; gap: .5rem; align-items: center; }
+
+/* Acento superior de las tarjetas "outline" */
+.card-outline { border-top: 4px solid var(--accent, var(--brand-forest-medium)) !important; }
+.card-primary { --accent: var(--brand-forest-medium); }
+.card-success { --accent: var(--sys-green); }
+.card-warning { --accent: var(--sys-orange); }
+.card-info    { --accent: #0EA5E9; }
+
+/* Resumen de estados en Incidencias */
+.resumen-card { flex-direction: row; align-items: center; gap: 1rem; padding: 1.15rem 1.25rem; margin-bottom: 1rem; }
+.resumen-icono { width: 46px; height: 46px; flex: 0 0 46px; border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+.resumen-card .stat-value { font-size: 1.75rem; }
+
+/* ---------- Botones ---------- */
+.btn { --bs-btn-border-radius: var(--radius-lg); font-weight: 600; font-size: .875rem; }
+.btn-sm { --bs-btn-border-radius: var(--radius-md); font-size: .78rem; }
+.btn-primary { --bs-btn-bg: var(--brand-forest-medium); --bs-btn-border-color: var(--brand-forest-medium); --bs-btn-hover-bg: var(--brand-forest-dark); --bs-btn-hover-border-color: var(--brand-forest-dark); --bs-btn-active-bg: var(--brand-forest-dark); --bs-btn-active-border-color: var(--brand-forest-dark); --bs-btn-disabled-bg: var(--brand-forest-medium); --bs-btn-disabled-border-color: var(--brand-forest-medium); }
+.btn-secondary { --bs-btn-color: var(--brand-forest-dark); --bs-btn-bg: #F8FAF9; --bs-btn-border-color: rgba(11, 19, 15, .1); --bs-btn-hover-color: var(--brand-forest-dark); --bs-btn-hover-bg: #EEF2F0; --bs-btn-hover-border-color: rgba(11, 19, 15, .14); --bs-btn-active-color: var(--brand-forest-dark); --bs-btn-active-bg: #E4EAE7; --bs-btn-active-border-color: rgba(11, 19, 15, .14); }
+.btn-success { --bs-btn-color: var(--brand-forest-medium); --bs-btn-bg: var(--brand-lime); --bs-btn-border-color: var(--brand-lime); --bs-btn-hover-color: var(--brand-forest-medium); --bs-btn-hover-bg: var(--brand-lime-hover); --bs-btn-hover-border-color: var(--brand-lime-hover); --bs-btn-active-color: var(--brand-forest-medium); --bs-btn-active-bg: var(--brand-lime-hover); --bs-btn-active-border-color: var(--brand-lime-hover); }
+.btn-outline-primary { --bs-btn-color: var(--brand-forest-medium); --bs-btn-border-color: var(--brand-forest-medium); --bs-btn-hover-bg: var(--brand-forest-medium); --bs-btn-hover-border-color: var(--brand-forest-medium); --bs-btn-active-bg: var(--brand-forest-dark); --bs-btn-active-border-color: var(--brand-forest-dark); }
+.btn-outline-secondary { --bs-btn-color: var(--text-muted-green); --bs-btn-border-color: rgba(11, 19, 15, .18); --bs-btn-hover-bg: #EEF2F0; --bs-btn-hover-color: var(--brand-forest-dark); --bs-btn-hover-border-color: rgba(11, 19, 15, .24); --bs-btn-active-bg: #E4EAE7; --bs-btn-active-color: var(--brand-forest-dark); --bs-btn-active-border-color: rgba(11, 19, 15, .24); }
+.btn-outline-danger { --bs-btn-color: var(--sys-red); --bs-btn-border-color: var(--sys-red); --bs-btn-hover-bg: var(--sys-red); --bs-btn-hover-border-color: var(--sys-red); --bs-btn-active-bg: var(--sys-red); --bs-btn-active-border-color: var(--sys-red); }
+.btn-warning { --bs-btn-bg: var(--sys-orange); --bs-btn-border-color: var(--sys-orange); --bs-btn-color: #fff; --bs-btn-hover-bg: #ea6a0a; --bs-btn-hover-border-color: #ea6a0a; --bs-btn-hover-color: #fff; --bs-btn-active-bg: #ea6a0a; --bs-btn-active-color: #fff; }
+.btn-info { --bs-btn-bg: #0EA5E9; --bs-btn-border-color: #0EA5E9; --bs-btn-color: #fff; --bs-btn-hover-bg: #0284c7; --bs-btn-hover-border-color: #0284c7; --bs-btn-hover-color: #fff; --bs-btn-active-bg: #0284c7; --bs-btn-active-color: #fff; }
+
+/* ---------- Formularios ---------- */
+.form-label { font-size: .85rem; font-weight: 700; color: var(--text-main); margin-bottom: .5rem; }
+.form-control, .form-select { font-size: .875rem; font-weight: 500; color: var(--text-main); border: 1px solid rgba(11, 19, 15, .12); border-radius: var(--radius-lg); padding: .6rem 1rem; }
+.form-select { padding-right: 2.25rem; }
+.form-control-sm, .form-select-sm { font-size: .78rem; padding: .35rem .75rem; border-radius: var(--radius-md); }
+.form-select-sm { padding-right: 2rem; }
+.form-control:focus, .form-select:focus { border-color: var(--brand-forest-medium); box-shadow: 0 0 0 3px rgba(7, 47, 31, .08); }
+.form-control::placeholder { color: var(--text-muted-green); opacity: .55; }
+.form-control:disabled, .form-select:disabled { background-color: #F8FAF9; color: var(--text-muted-green); }
+.form-text { color: var(--text-muted-green); }
+.was-validated .form-control:valid, .was-validated .form-select:valid { border-color: rgba(11, 19, 15, .12); background-image: none; }
+.was-validated .form-control:valid:focus, .was-validated .form-select:valid:focus { border-color: var(--brand-forest-medium); box-shadow: 0 0 0 3px rgba(7, 47, 31, .08); }
+
+/* ---------- Tablas ---------- */
+.table { --bs-table-bg: transparent; --bs-table-hover-bg: rgba(180, 241, 5, .05); --bs-table-border-color: rgba(11, 19, 15, .05); margin-bottom: 0; }
+.table > :not(caption) > * > * { padding: .95rem 1.1rem; }
+.table thead th { background-color: #F8FAF9; color: var(--text-muted-green); font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; font-weight: 700; border-bottom: 1px solid rgba(11, 19, 15, .08); white-space: nowrap; }
+.table tbody tr:last-child td { border-bottom: 0; }
+.table-responsive { border: 1px solid rgba(11, 19, 15, .06); border-radius: var(--radius-xl); }
+
+/* ---------- Badges y alertas ---------- */
+.badge { border-radius: 50rem; font-weight: 700; padding: .4em .75em; }
+.alert { border-radius: var(--radius-lg); border: 0; font-weight: 600; font-size: .875rem; }
+.alert-success { background: var(--sys-green-bg); color: #166534; }
+.alert-danger { background: var(--sys-red-bg); color: #991B1B; }
+
+/* ---------- Detalle de incidencia ---------- */
+.descripcion { white-space: pre-wrap; }
+.foto-incidencia { max-height: 360px; }
+
+/* ---------- Avatar con iniciales (reemplaza la foto de ejemplo de Spark) ---------- */
+.avatar-iniciales { display: inline-flex; align-items: center; justify-content: center; background: var(--brand-forest-medium); color: var(--brand-lime); font-weight: 800; font-size: .8rem; letter-spacing: .02em; flex-shrink: 0; }
+.sidebar-profile .avatar-iniciales { background: var(--brand-forest-light); }
+body.sidebar-minimized .sidebar-profile .avatar-iniciales { margin: 0 auto; }
+
+/* ---------- Ajustes de espacio ---------- */
+.card-outline { border-top: 0 !important; box-shadow: inset 0 4px 0 var(--accent, var(--brand-forest-medium)), var(--shadow-md); }
+.card-footer .btn + .btn, .card-footer .btn + a.btn { margin-left: .5rem; }
+.resumen-card { height: auto; }
+#resumen { margin-bottom: .5rem; }
+main { padding-bottom: 1.5rem; }
