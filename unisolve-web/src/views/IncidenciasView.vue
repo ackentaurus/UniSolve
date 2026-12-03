@@ -1,7 +1,8 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { catalogoService } from '../services/catalogoService';
 import { incidenciaService } from '../services/incidenciaService';
+import { suscribirIncidenciasRealtime } from '../services/realtimeService';
 import { useAuthStore } from '../stores/auth';
 import BadgeEstado from '../components/BadgeEstado.vue';
 import BadgePrioridad from '../components/BadgePrioridad.vue';
@@ -72,8 +73,10 @@ function formatearFecha(iso) {
   });
 }
 
-async function cargarIncidencias() {
-  cargando.value = true;
+async function cargarIncidencias({ silencioso = false } = {}) {
+  if (!silencioso) {
+    cargando.value = true;
+  }
   error.value = '';
   try {
     const params = {};
@@ -86,7 +89,9 @@ async function cargarIncidencias() {
   } catch (err) {
     error.value = err.response?.data?.message || 'Error al cargar las incidencias';
   } finally {
-    cargando.value = false;
+    if (!silencioso) {
+      cargando.value = false;
+    }
   }
 }
 
@@ -97,6 +102,8 @@ function limpiarFiltros() {
   filtroCategoria.value = '';
   cargarIncidencias();
 }
+
+let desuscribirRealtime = null;
 
 onMounted(async () => {
   try {
@@ -110,6 +117,13 @@ onMounted(async () => {
     // Se mostrarán los filtros disponibles al recargar
   }
   await cargarIncidencias();
+  desuscribirRealtime = suscribirIncidenciasRealtime(() => {
+    cargarIncidencias({ silencioso: true });
+  });
+});
+
+onUnmounted(() => {
+  if (desuscribirRealtime) desuscribirRealtime();
 });
 </script>
 
@@ -127,15 +141,15 @@ onMounted(async () => {
   </div>
 
   <div class="contenido">
-    <div class="row">
-      <div v-for="t in tarjetasResumen" :key="t.titulo" class="col-6 col-md-4 col-xl">
-        <div class="card card-stat resumen-card">
-          <span class="resumen-icono" :class="t.clase">
+    <div class="card resumen-barra mb-3" aria-label="Resumen de incidencias">
+      <div class="resumen-grid">
+        <div v-for="t in tarjetasResumen" :key="t.titulo" class="resumen-item">
+          <span class="resumen-icono-suave" :class="t.clase" aria-hidden="true">
             <i class="bi" :class="t.icono"></i>
           </span>
-          <div>
-            <div class="stat-label mb-1">{{ t.titulo }}</div>
-            <div class="stat-value mb-0">{{ t.valor }}</div>
+          <div class="resumen-texto">
+            <div class="resumen-label">{{ t.titulo }}</div>
+            <div class="resumen-valor">{{ t.valor }}</div>
           </div>
         </div>
       </div>
