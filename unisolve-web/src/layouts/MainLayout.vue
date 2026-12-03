@@ -2,6 +2,14 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useAuthStore } from '../stores/auth';
+import {
+  detenerRealtime,
+  esContextoSeguro,
+  iniciarRealtime,
+  notificacionesSoportadas,
+  permisoNotificaciones,
+  solicitarPermisoNotificaciones,
+} from '../services/realtimeService';
 
 const route = useRoute();
 const router = useRouter();
@@ -72,13 +80,42 @@ function cerrarSesion() {
   router.push({ name: 'login' });
 }
 
+const tituloNotificaciones = computed(() => {
+  if (!notificacionesSoportadas) return 'Este navegador no soporta notificaciones del sistema';
+  if (!esContextoSeguro) return 'Notificaciones del sistema requieren HTTPS en red local';
+  if (permisoNotificaciones.value === 'granted') return 'Notificaciones del sistema activadas';
+  if (permisoNotificaciones.value === 'denied') return 'Notificaciones bloqueadas en el navegador';
+  return 'Activar notificaciones del sistema';
+});
+
+const iconoNotificaciones = computed(() => {
+  if (!notificacionesSoportadas || !esContextoSeguro || permisoNotificaciones.value === 'denied') {
+    return 'bi-bell-slash';
+  }
+  if (permisoNotificaciones.value === 'granted') {
+    return 'bi-bell-fill text-success';
+  }
+  return 'bi-bell';
+});
+
+async function activarNotificaciones() {
+  const resultado = await solicitarPermisoNotificaciones();
+  if (resultado === 'insecure') {
+    window.alert('Para recibir notificaciones del sistema en otro dispositivo de la LAN, la web debe abrirse por HTTPS.');
+  } else if (resultado === 'denied') {
+    window.alert('Las notificaciones están bloqueadas. Habilítalas desde la configuración de permisos del navegador.');
+  }
+}
+
 onMounted(() => {
   document.addEventListener('fullscreenchange', alCambiarFullscreen);
+  iniciarRealtime();
 });
 
 onUnmounted(() => {
   document.body.classList.remove('sidebar-minimized');
   document.removeEventListener('fullscreenchange', alCambiarFullscreen);
+  detenerRealtime();
 });
 </script>
 
@@ -138,13 +175,28 @@ onUnmounted(() => {
         >
           <i class="bi bi-list"></i>
         </button>
-        <router-link to="/incidencias/nueva" class="btn-quick-action text-decoration-none">
+        <router-link
+          to="/incidencias/nueva"
+          class="btn-quick-action text-decoration-none"
+          aria-label="Nueva incidencia"
+          title="Nueva incidencia"
+        >
           <i class="bi bi-plus-lg"></i>
-          <span>Nueva incidencia</span>
+          <span class="d-none d-sm-inline">Nueva incidencia</span>
         </router-link>
       </div>
 
       <div class="navbar-actions">
+        <button
+          class="navbar-action-btn me-1"
+          type="button"
+          :aria-label="tituloNotificaciones"
+          :title="tituloNotificaciones"
+          @click="activarNotificaciones"
+        >
+          <i class="bi" :class="iconoNotificaciones"></i>
+        </button>
+
         <button
           class="navbar-action-btn me-1"
           type="button"

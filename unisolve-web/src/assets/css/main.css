@@ -171,17 +171,16 @@ a:hover {
 }
 
 .sidebar-brand:hover {
-    color: #FFFFFF;
+    color: rgba(255, 255, 255, 0.78);
 }
 
 .sidebar-brand i {
     color: var(--brand-lime);
     font-size: 1.5rem;
-    transition: transform 0.3s ease, color 0.3s ease;
+    transition: color 0.3s ease;
 }
 
 .sidebar-brand:hover i {
-    transform: scale(1.1) rotate(90deg);
     color: var(--brand-lime-hover);
 }
 
@@ -1307,12 +1306,13 @@ body.sidebar-minimized .sidebar-profile {
     
     .navbar-custom {
         display: flex !important;
+        justify-content: space-between;
         margin-top: -1.5rem;
         margin-left: -1.5rem;
         margin-right: -1.5rem;
-        padding: 1rem 1.5rem;
-        flex-wrap: wrap;
-        gap: 0.75rem;
+        padding: 0.85rem 1.25rem;
+        flex-wrap: nowrap;
+        gap: 0.5rem;
     }
 }
 
@@ -1622,7 +1622,6 @@ span.flatpickr-weekday {
     color: var(--brand-forest-medium);
     font-size: 0.95rem;
     display: inline-block;
-    animation: rotateLogo 12s linear infinite;
 }
 
 @keyframes rotateLogo {
@@ -1799,7 +1798,6 @@ span.flatpickr-weekday {
 .login-brand i {
     color: var(--brand-forest-medium);
     font-size: 1.75rem;
-    animation: rotateLogo 15s linear infinite;
     transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 

@@ -1,9 +1,10 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { SERVER_BASE_URL } from '../services/api';
 import { catalogoService } from '../services/catalogoService';
 import { incidenciaService } from '../services/incidenciaService';
+import { suscribirIncidenciasRealtime } from '../services/realtimeService';
 import { useAuthStore } from '../stores/auth';
 import BadgeEstado from '../components/BadgeEstado.vue';
 import BadgePrioridad from '../components/BadgePrioridad.vue';
@@ -78,8 +79,10 @@ function sincronizarFormularios(detalle) {
   estadoDestino.value = detalle.estadoCodigo === 'PENDIENTE' ? 'EN_PROCESO' : detalle.estadoCodigo;
 }
 
-async function cargarDetalle() {
-  cargando.value = true;
+async function cargarDetalle({ silencioso = false } = {}) {
+  if (!silencioso) {
+    cargando.value = true;
+  }
   error.value = '';
   try {
     const detalle = await incidenciaService.obtenerDetalle(idIncidencia);
@@ -88,7 +91,9 @@ async function cargarDetalle() {
   } catch (err) {
     error.value = err.response?.data?.message || 'No se pudo cargar la incidencia';
   } finally {
-    cargando.value = false;
+    if (!silencioso) {
+      cargando.value = false;
+    }
   }
 }
 
@@ -177,6 +182,8 @@ async function cancelarIncidencia() {
   }
 }
 
+let desuscribirRealtime = null;
+
 onMounted(async () => {
   await cargarDetalle();
   if (auth.esAdmin) {
@@ -186,6 +193,18 @@ onMounted(async () => {
       // Silencioso si falla catálogo auxiliar
     }
   }
+  desuscribirRealtime = suscribirIncidenciasRealtime((evento) => {
+    if (String(evento.idIncidencia) !== String(idIncidencia)) return;
+    if (evento.accion === 'CANCELADA') {
+      router.push({ name: 'incidencias' });
+      return;
+    }
+    cargarDetalle({ silencioso: true });
+  });
+});
+
+onUnmounted(() => {
+  if (desuscribirRealtime) desuscribirRealtime();
 });
 </script>
 
