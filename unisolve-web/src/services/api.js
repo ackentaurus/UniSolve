@@ -1,7 +1,7 @@
 import axios from 'axios';
 
-export const API_BASE_URL = 'http://localhost:8080/api';
-export const SERVER_BASE_URL = 'http://localhost:8080';
+export const API_BASE_URL = '/api';
+export const SERVER_BASE_URL = '';
 
 const api = axios.create({
   baseURL: API_BASE_URL,
