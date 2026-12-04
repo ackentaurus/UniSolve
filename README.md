@@ -111,7 +111,7 @@ UniSolve/
 
 * **JDK 21**
 * **Node.js 18+** y **npm**
-* **MySQL 8.0+** (por ejemplo, mediante XAMPP)
+* **MySQL 8.0+** 
 
 ---
 
